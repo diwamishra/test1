@@ -1,81 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lead Form</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f7f7f7;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            font-size: 16px;
-            color: #333;
-        }
-        input[type="text"], input[type="submit"] {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            margin-top: 5px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
-        }
-        input[type="submit"] {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        input[type="submit"]:hover {
-            background-color: #45a049;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truzentia Pharmaceutical — Science with Integrity</title>
+<meta name="description" content="Truzentia Pharmaceutical is committed to delivering high-quality, affordable medicines across India. Explore our therapeutic areas, quality standards, and partnership opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a2e3d;
+    --teal: #0e7c86;
+    --teal-dark: #0a5d65;
+    --mint: #d7f0ee;
+    --mint-soft: #eef8f7;
+    --amber: #e8a13c;
+    --ink: #1c2b33;
+    --slate: #52646e;
+    --line: #dfe9ec;
+    --white: #ffffff;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(10, 46, 61, 0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; color: var(--navy); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--teal);
+    background: var(--mint);
+    padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .section-title { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+  .section-lead { color: var(--slate); font-size: 17px; max-width: 640px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--navy); }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    display: grid; place-items: center; color: #fff;
+  }
+  .brand small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); line-height: 1; }
+  .nav-links { display: flex; gap: 28px; font-weight: 600; font-size: 15px; }
+  .nav-links a { color: var(--slate); transition: color .2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: #fff; font-weight: 700; font-size: 15px;
+    padding: 11px 22px; border-radius: 999px; transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+  .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-btn span { display: block; width: 24px; height: 2.5px; background: var(--navy); margin: 5px 0; border-radius: 2px; transition: .25s; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(14,124,134,0.16), transparent 60%),
+      radial-gradient(700px 400px at -10% 110%, rgba(232,161,60,0.12), transparent 60%),
+      var(--mint-soft);
+    padding: 100px 0 96px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 58px); margin-bottom: 22px; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p { color: var(--slate); font-size: 18px; max-width: 540px; margin-bottom: 34px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; font-weight: 700; font-size: 16px;
+    padding: 15px 30px; border-radius: 999px; transition: .2s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-ghost:hover { background: var(--navy); color: #fff; }
+  .hero-visual { position: relative; }
+  .hero-card {
+    background: #fff; border-radius: 20px; box-shadow: var(--shadow);
+    padding: 34px; border: 1px solid var(--line);
+  }
+  .hero-card h3 { font-size: 20px; margin-bottom: 18px; }
+  .hero-card li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; color: var(--slate); font-size: 15px; border-bottom: 1px dashed var(--line); }
+  .hero-card li:last-child { border-bottom: none; }
+  .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: var(--teal); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  /* ---------- Stats ---------- */
+  .stats { padding: 0; background: var(--navy); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 40px 20px; text-align: center; color: #fff; }
+  .stat + .stat { border-left: 1px solid rgba(255,255,255,0.12); }
+  .stat b { display: block; font-family: 'Fraunces', serif; font-size: 34px; color: #7fd8d2; }
+  .stat span { font-size: 14px; color: #b9cdd4; }
+
+  /* ---------- Cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; transition: .25s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: transparent; }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 13px; margin-bottom: 20px;
+    background: var(--mint); color: var(--teal); display: grid; place-items: center;
+  }
+  .card h3 { font-size: 19px; margin-bottom: 10px; }
+  .card p { color: var(--slate); font-size: 15px; }
+
+  /* ---------- About ---------- */
+  .about { background: var(--mint-soft); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-points { margin-top: 26px; display: grid; gap: 16px; }
+  .about-points li { display: flex; gap: 14px; align-items: flex-start; }
+  .about-points b { display: block; color: var(--navy); }
+  .about-points p { color: var(--slate); font-size: 15px; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .value {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 22px;
+  }
+  .value b { font-family: 'Fraunces', serif; font-size: 17px; color: var(--navy); display: block; margin-bottom: 6px; }
+  .value p { font-size: 14px; color: var(--slate); }
+  .value:nth-child(2) { transform: translateY(18px); }
+  .value:nth-child(4) { transform: translateY(18px); }
+
+  /* ---------- Quality ---------- */
+  .quality-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .badge {
+    background: var(--mint-soft); border: 1px solid var(--line); color: var(--navy);
+    font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px;
+  }
+  .quality-list { display: grid; gap: 20px; }
+  .q-item { display: flex; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .q-num { flex: none; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--teal); width: 44px; }
+  .q-item b { display: block; color: var(--navy); margin-bottom: 4px; }
+  .q-item p { color: var(--slate); font-size: 15px; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--navy); }
+  .contact .eyebrow { background: rgba(127,216,210,0.15); color: #7fd8d2; }
+  .contact .section-title, .contact h3 { color: #fff; }
+  .contact .section-lead { color: #b9cdd4; }
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-top: 20px; align-items: start; }
+  .contact-info { display: grid; gap: 22px; margin-top: 30px; }
+  .contact-info li { display: flex; gap: 14px; align-items: flex-start; color: #d7e5ea; font-size: 15px; }
+  .contact-info .card-icon { width: 44px; height: 44px; background: rgba(127,216,210,0.14); color: #7fd8d2; margin: 0; flex: none; }
+  .contact-info b { display: block; color: #fff; }
+  .form-card { background: #fff; border-radius: 18px; padding: 38px; box-shadow: var(--shadow); }
+  .form-card h3 { font-size: 22px; margin-bottom: 6px; }
+  .form-card > p { color: var(--slate); font-size: 14px; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 6px; }
+  input, textarea {
+    width: 100%; font-family: inherit; font-size: 15px; color: var(--ink);
+    padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fbfdfd; transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,124,134,0.14);
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  .form-card .btn { width: 100%; margin-top: 6px; }
+  .form-success {
+    display: none; text-align: center; padding: 40px 10px;
+  }
+  .form-success .tick { width: 56px; height: 56px; font-size: 26px; margin: 0 auto 18px; }
+  .form-success b { font-family: 'Fraunces', serif; font-size: 20px; color: var(--navy); display: block; margin-bottom: 8px; }
+  .form-success p { color: var(--slate); font-size: 15px; }
+
+  /* ---------- Footer ---------- */
+  footer { background: #071f2a; color: #8fa6ae; padding: 54px 0 30px; font-size: 14px; }
+  .footer-grid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-grid .brand { color: #fff; }
+  footer p.tag { max-width: 320px; margin-top: 12px; }
+  .footer-links { display: flex; gap: 26px; font-weight: 600; }
+  .footer-links a:hover { color: #7fd8d2; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    section { padding: 64px 0; }
+    .hero { padding: 64px 0; }
+    .hero-grid, .about-grid, .quality-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: none; }
+    .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.12); }
+    .nav-links, .nav .nav-cta { display: none; }
+    .menu-btn { display: block; }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      background: #fff; border-bottom: 1px solid var(--line); padding: 12px 24px 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 12px 4px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--line); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--teal); }
+  }
+  @media (min-width: 901px) { .mobile-menu { display: none !important; } }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .values { grid-template-columns: 1fr; }
+    .value:nth-child(2), .value:nth-child(4) { transform: none; }
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Lead Form</h1>
-    <form id="leadForm">
-        <div class="form-group">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Truzentia Pharmaceutical home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M7 21h10"/></svg>
+      </span>
+      <span>Truzentia<small>Pharmaceutical</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#areas">Therapeutic Areas</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Partner With Us</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#areas">Therapeutic Areas</a>
+    <a href="#quality">Quality</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact">Partner With Us →</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Trusted Healthcare Partner</span>
+        <h1>Science with integrity. <em>Medicines</em> people can trust.</h1>
+        <p>Truzentia Pharmaceutical is dedicated to making high-quality, affordable medicines accessible across India — combining rigorous science, ethical practice, and a patient-first mindset.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          <a href="#areas" class="btn btn-ghost">Explore Our Focus</a>
         </div>
-        <div class="form-group">
-            <label for="city">City:</label>
-            <input type="text" id="city" name="city" required>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-card">
+          <h3>Why partners choose Truzentia</h3>
+          <ul>
+            <li><span class="tick">✓</span> Stringent quality control at every stage, from sourcing to supply</li>
+            <li><span class="tick">✓</span> Broad portfolio across key therapeutic segments</li>
+            <li><span class="tick">✓</span> Dependable distribution and on-time fulfilment</li>
+            <li><span class="tick">✓</span> Transparent, ethics-led business practices</li>
+          </ul>
         </div>
-        <div class="form-group">
-            <input type="submit" value="Submit">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats" aria-label="Key numbers">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><b>100%</b><span>Quality-first commitment</span></div>
+        <div class="stat"><b>6+</b><span>Therapeutic areas of focus</span></div>
+        <div class="stat"><b>Pan-India</b><span>Distribution ambition</span></div>
+        <div class="stat"><b>24–48h</b><span>Enquiry response time</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">About Us</span>
+        <h2 class="section-title">Built on trust, driven by care</h2>
+        <p class="section-lead">Truzentia Pharmaceutical was founded on a simple belief: everyone deserves access to safe, effective, and affordable medicines. We work with certified manufacturing partners and healthcare professionals to bring dependable products to the patients who need them.</p>
+        <ul class="about-points">
+          <li>
+            <span class="tick">✓</span>
+            <div><b>Patient-first philosophy</b><p>Every decision we make begins with the question: is this right for the patient?</p></div>
+          </li>
+          <li>
+            <span class="tick">✓</span>
+            <div><b>Ethical by design</b><p>Honest pricing, transparent sourcing, and responsible promotion — no exceptions.</p></div>
+          </li>
+          <li>
+            <span class="tick">✓</span>
+            <div><b>Partnership mindset</b><p>We grow alongside our distributors, doctors, and healthcare partners.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="values reveal">
+        <div class="value"><b>Integrity</b><p>We do the right thing, even when no one is watching.</p></div>
+        <div class="value"><b>Quality</b><p>Uncompromising standards across our entire portfolio.</p></div>
+        <div class="value"><b>Accessibility</b><p>Effective medicines priced for real-world affordability.</p></div>
+        <div class="value"><b>Innovation</b><p>Continuously improving formulations, packaging, and reach.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Therapeutic Areas -->
+  <section id="areas">
+    <div class="wrap">
+      <span class="eyebrow">Therapeutic Areas</span>
+      <h2 class="section-title">Focused where it matters most</h2>
+      <p class="section-lead">Our portfolio is built around the therapeutic segments with the greatest everyday impact on patient health.</p>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12.6a5.5 5.5 0 0 0-7.8-7.8l-9 9a5.5 5.5 0 0 0 7.8 7.8z"/><path d="M8.5 8.5l7 7"/></svg></div>
+          <h3>General Medicine</h3>
+          <p>Everyday essentials — analgesics, antipyretics, and anti-inflammatories that families rely on.</p>
         </div>
-    </form>
-</div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Anti-Infectives</h3>
+          <p>A responsibly promoted range of antibiotics and antivirals supporting rational prescribing.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>
+          <h3>Cardiac Care</h3>
+          <p>Trusted cardiovascular therapies supporting long-term heart health and hypertension management.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <h3>Gastroenterology</h3>
+          <p>Digestive health solutions from antacids and PPIs to probiotics and gut-care support.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></div>
+          <h3>Nutraceuticals</h3>
+          <p>Vitamins, minerals, and supplements that strengthen immunity and everyday wellness.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4a5 5 0 0 1-1 3l-1 1.3V21H11v-9.7L10 10a5 5 0 0 1-1-3z"/><path d="M9 7h6"/></svg></div>
+          <h3>Dermatology</h3>
+          <p>Skin-care formulations addressing common dermatological conditions with proven actives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality -->
+  <section class="about" id="quality">
+    <div class="wrap quality-grid">
+      <div class="reveal">
+        <span class="eyebrow">Quality &amp; Compliance</span>
+        <h2 class="section-title">Quality is not a step. It's the whole process.</h2>
+        <p class="section-lead">From partner selection to final delivery, every batch moves through a disciplined quality framework aligned with national and international standards.</p>
+        <div class="badge-row">
+          <span class="badge">WHO-GMP Aligned</span>
+          <span class="badge">ISO Standards</span>
+          <span class="badge">Batch Traceability</span>
+          <span class="badge">Cold-Chain Ready</span>
+        </div>
+      </div>
+      <div class="quality-list reveal">
+        <div class="q-item">
+          <span class="q-num">01</span>
+          <div><b>Certified sourcing</b><p>We work exclusively with audited, GMP-compliant manufacturing facilities.</p></div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">02</span>
+          <div><b>Rigorous testing</b><p>Multi-stage testing of raw materials and finished products before release.</p></div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">03</span>
+          <div><b>Safe logistics</b><p>Temperature-controlled storage and handling protect product integrity in transit.</p></div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">04</span>
+          <div><b>Pharmacovigilance</b><p>Active monitoring and rapid response systems for post-market product safety.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">Let's work together</h2>
+      <p class="section-lead">Whether you're a distributor, healthcare professional, or institutional buyer — we'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div>
+          <ul class="contact-info">
+            <li>
+              <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M4 6l8 6 8-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>
+              <div><b>Email</b>info@truzentia.in</div>
+            </li>
+            <li>
+              <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <div><b>Business Enquiries</b>We respond within 24–48 hours</div>
+            </li>
+            <li>
+              <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+              <div><b>Location</b>India — serving partners nationwide</div>
+            </li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <form id="leadForm" novalidate>
+            <h3>Send us an enquiry</h3>
+            <p>Fill in your details and our team will reach out to you shortly.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" autocomplete="address-level2" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us a little about your enquiry…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+          </form>
+          <div class="form-success" id="formSuccess" role="status">
+            <span class="tick">✓</span>
+            <b>Thank you! Your enquiry has been received.</b>
+            <p id="successDetail">Our team will get back to you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M7 21h10"/></svg>
+          </span>
+          <span>Truzentia<small>Pharmaceutical</small></span>
+        </a>
+        <p class="tag">Science with integrity — delivering trusted, affordable medicines across India.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#areas">Therapeutic Areas</a>
+        <a href="#quality">Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Truzentia Pharmaceutical. All rights reserved.</span>
+      <span>Made with care for better health.</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-    document.getElementById('leadForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const name = document.getElementById('name').value;
-        const city = document.getElementById('city').value;
-        
-        alert(`Lead submitted! Name: ${name}, City: ${city}`);
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
     });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Lead form
+  document.getElementById('leadForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!this.reportValidity()) return;
+    const name = document.getElementById('name').value.trim();
+    const city = document.getElementById('city').value.trim();
+    document.getElementById('successDetail').textContent =
+      `Thanks ${name}, our team will reach out to you in ${city} shortly.`;
+    this.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
 </body>
