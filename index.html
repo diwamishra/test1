@@ -1,81 +1,746 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lead Form</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f7f7f7;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            font-size: 16px;
-            color: #333;
-        }
-        input[type="text"], input[type="submit"] {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            margin-top: 5px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
-        }
-        input[type="submit"] {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        input[type="submit"]:hover {
-            background-color: #45a049;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truzentia Pharmaceutical — Health Without Borders</title>
+  <meta name="description" content="Truzentia Pharmaceutical Pvt. Ltd. — trusted veterinary solutions for healthier livestock, stronger farms, and sustainable growth.">
+  <link rel="icon" type="image/webp" href="assets/img/truzentia-logo.webp">
+  <style>
+    :root {
+      --navy: #1A2B4C;
+      --navy-soft: #24365c;
+      --crimson: #be123c;
+      --crimson-dark: #9f1239;
+      --red-50: #fef2f2;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, .08);
+      --radius-card: 24px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--slate-50);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--crimson);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--crimson); }
+
+    /* ---------- Header ---------- */
+    .topbar { height: 4px; background: linear-gradient(to right, var(--navy), var(--crimson), var(--navy)); }
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: #fff; border-bottom: 1px solid var(--slate-100);
+    }
+    .nav {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .brand img { height: 46px; width: 46px; object-fit: contain; border-radius: 10px; }
+    .brand .name { font-size: 20px; font-weight: 900; color: var(--navy); letter-spacing: -.03em; text-transform: uppercase; line-height: 1; }
+    .brand .sub { font-size: 9px; font-weight: 700; color: var(--slate-400); letter-spacing: .25em; text-transform: uppercase; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links button {
+      font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--slate-500); padding: 8px 0; transition: color .2s;
+    }
+    .nav-links button:hover, .nav-links button.active { color: var(--crimson); }
+    .btn-quote {
+      background: var(--navy); color: #fff; padding: 12px 26px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+      transition: background .2s, transform .1s; box-shadow: 0 4px 12px rgba(26,43,76,.25);
+    }
+    .btn-quote:hover { background: var(--crimson); }
+    .btn-quote:active { transform: scale(.96); }
+    .hamburger { display: none; color: var(--navy); padding: 8px; border-radius: 10px; }
+    .hamburger:hover { background: var(--slate-50); }
+    .hamburger svg { display: block; }
+
+    .mobile-menu {
+      position: fixed; inset: 0; background: #fff; z-index: 100;
+      transform: translateX(100%); transition: transform .3s ease; padding: 80px 32px 32px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu button.link {
+      text-align: left; font-size: 22px; font-weight: 900; color: var(--navy);
+      text-transform: uppercase; padding: 18px 0; border-bottom: 1px solid var(--slate-100);
+    }
+    .mobile-menu button.link.active { color: var(--crimson); }
+    .mobile-menu .close { position: absolute; top: 22px; right: 22px; color: var(--navy); padding: 8px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 600px; display: flex; align-items: center;
+      background: var(--navy); overflow: hidden;
+    }
+    .hero .bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .hero .overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom, rgba(26,43,76,.78), rgba(26,43,76,.35));
+    }
+    .hero .content { position: relative; z-index: 2; width: 100%; }
+    .hero .eyebrow { color: #fff; margin-bottom: 18px; }
+    .hero h1 {
+      color: #fff; font-size: clamp(44px, 7vw, 84px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.02; max-width: 700px;
+    }
+    .hero h1 .accent { color: var(--crimson); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--crimson); color: #fff; padding: 18px 36px; border-radius: 12px;
+      font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+      margin-top: 36px; box-shadow: 0 12px 30px rgba(190,18,60,.35);
+      transition: background .2s, transform .1s;
+    }
+    .btn-primary:hover { background: var(--crimson-dark); }
+    .btn-primary:active { transform: scale(.97); }
+
+    /* ---------- About ---------- */
+    .about { background: #fff; padding: 110px 0; }
+    .about .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about h2 {
+      font-size: clamp(30px, 3.4vw, 42px); font-weight: 900; color: var(--navy);
+      text-transform: uppercase; letter-spacing: -.02em; line-height: 1.12; margin: 16px 0 24px;
+    }
+    .about p.lead { color: var(--slate-500); font-size: 16px; line-height: 1.7; margin-bottom: 36px; }
+    .about .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .pillar { border-left: 3px solid var(--slate-200); padding-left: 20px; }
+    .pillar h4 {
+      font-size: 12px; font-weight: 900; color: var(--navy);
+      text-transform: uppercase; letter-spacing: .14em; margin-bottom: 8px;
+    }
+    .pillar p { font-size: 13px; font-style: italic; color: var(--slate-500); line-height: 1.6; }
+    .about .photo { position: relative; }
+    .about .photo img {
+      border-radius: 32px; width: 100%; height: 420px; object-fit: cover;
+      box-shadow: var(--shadow-card);
+    }
+    .badge-quote {
+      position: absolute; left: -28px; bottom: -24px;
+      background: var(--crimson); color: #fff; padding: 24px 40px; border-radius: 20px;
+      font-size: 20px; font-weight: 800; font-style: italic;
+      box-shadow: 0 18px 40px rgba(190,18,60,.35);
+    }
+
+    /* ---------- Products ---------- */
+    .products { background: var(--navy); padding: 90px 0 110px; }
+    .products .head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 24px; margin-bottom: 44px;
+    }
+    .products h2 {
+      font-size: clamp(30px, 3.4vw, 42px); font-weight: 900; color: #fff;
+      text-transform: uppercase; letter-spacing: -.02em; margin-top: 12px;
+    }
+    .products .sub { color: var(--slate-400); font-size: 14px; margin-top: 8px; }
+    .products .tools { display: flex; align-items: center; gap: 10px; }
+    .search {
+      background: #fff; border-radius: 999px; padding: 12px 20px; width: 230px;
+      border: none; font-size: 13px; color: var(--navy); outline: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    }
+    .arrow {
+      width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--navy);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18); transition: background .2s, color .2s;
+    }
+    .arrow:hover { background: var(--crimson); color: #fff; }
+    .rail {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 300px; gap: 26px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 6px 26px;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent;
+    }
+    .rail::-webkit-scrollbar { height: 8px; }
+    .rail::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 4px; }
+    .card {
+      scroll-snap-align: start; background: #fff; border-radius: var(--radius-card);
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card .media {
+      position: relative; height: 250px; background: linear-gradient(to bottom, #fff, var(--slate-100));
+      display: flex; align-items: center; justify-content: center; padding: 22px;
+    }
+    .card .media img { max-height: 100%; width: auto; object-fit: contain; }
+    .chip {
+      position: absolute; top: 14px; left: 14px;
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 999px;
+      padding: 6px 12px; font-size: 9px; font-weight: 900; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--slate-500);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+    .dots button { width: 7px; height: 7px; border-radius: 50%; background: rgba(100,116,139,.4); transition: all .3s; padding: 0; }
+    .dots button.on { background: var(--crimson); transform: scale(1.3); }
+    .card .body { padding: 24px 22px 26px; text-align: center; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card h3 { font-size: 19px; font-weight: 900; color: var(--navy); text-transform: uppercase; letter-spacing: -.01em; }
+    .card .headline { font-size: 11px; font-weight: 800; color: var(--crimson); text-transform: uppercase; letter-spacing: .1em; }
+    .btn-enquiry {
+      margin-top: auto; background: var(--navy); color: #fff; border-radius: 14px;
+      padding: 15px; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+      transition: background .2s;
+    }
+    .btn-enquiry:hover { background: var(--crimson); }
+    .no-results { color: var(--slate-400); font-size: 14px; padding: 40px 6px; }
+
+    /* ---------- Footer ---------- */
+    footer.site { background: var(--navy); color: #fff; padding: 90px 0 0; }
+    .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 56px; }
+    .foot-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .foot-brand .logo-box { background: #fff; border-radius: 14px; padding: 8px; }
+    .foot-brand img { height: 44px; width: 44px; object-fit: contain; }
+    .foot-brand .name { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; }
+    .foot-brand .sub { font-size: 9px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--slate-400); margin-top: 3px; }
+    footer .tagline { color: var(--slate-400); font-size: 14px; line-height: 1.7; }
+    footer .motto { color: var(--crimson); font-weight: 800; font-style: italic; margin-top: 18px; font-size: 15px; }
+    footer h5 {
+      font-size: 11px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 22px;
+    }
+    .contact-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 14px; color: var(--slate-200); }
+    .contact-row a { color: inherit; text-decoration: none; }
+    .contact-row a:hover { color: #fff; text-decoration: underline; }
+    .contact-row svg { color: var(--crimson); flex-shrink: 0; }
+    footer .quote { font-size: 14px; font-style: italic; color: var(--slate-400); line-height: 1.7; }
+    .foot-bottom {
+      margin-top: 70px; border-top: 1px solid rgba(255,255,255,.1);
+      padding: 28px 0; text-align: center;
+      font-size: 10px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; color: var(--slate-500);
+    }
+
+    /* ---------- Modal ---------- */
+    .modal-root { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-root.open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.8); backdrop-filter: blur(6px); }
+    .modal {
+      position: relative; z-index: 1; background: #fff; width: 100%; max-width: 1080px;
+      max-height: 92vh; border-radius: 36px; overflow: hidden;
+      display: flex; flex-direction: column; animation: pop .25s ease;
+    }
+    @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+    .modal .close-x {
+      position: absolute; top: 20px; right: 20px; z-index: 5;
+      background: rgba(255,255,255,.9); border-radius: 50%; width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center; color: var(--slate-400);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12); transition: color .2s;
+    }
+    .modal .close-x:hover { color: var(--crimson); }
+    .modal .scroll { overflow-y: auto; }
+    .detail { display: grid; grid-template-columns: 1fr 1fr; }
+    .detail .visual { background: var(--slate-100); padding: 48px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    .stage { position: relative; width: 100%; height: 360px; display: flex; align-items: center; justify-content: center; }
+    .stage img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .stage .nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+      transition: background .2s, color .2s;
+    }
+    .stage .nav-btn:hover { background: var(--crimson); color: #fff; }
+    .stage .prev { left: 4px; } .stage .next { right: 4px; }
+    .stage-dots { display: flex; justify-content: center; gap: 7px; }
+    .stage-dots button { width: 8px; height: 8px; border-radius: 50%; background: rgba(100,116,139,.4); padding: 0; transition: all .3s; }
+    .stage-dots button.on { background: var(--crimson); transform: scale(1.3); }
+    .species { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .species span {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 10px; padding: 7px 14px;
+      font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--slate-500);
+    }
+    .detail .info { padding: 52px 48px; display: flex; flex-direction: column; }
+    .detail h3 { font-size: 32px; font-weight: 900; color: var(--navy); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 10px; }
+    .cat-pill {
+      align-self: flex-start; background: var(--red-50); color: var(--crimson); border-radius: 999px;
+      padding: 7px 16px; font-size: 9px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 34px;
+    }
+    .block { margin-bottom: 26px; }
+    .block h6 { font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+    .indication { border-left: 4px solid var(--crimson); padding: 6px 0 6px 20px; }
+    .indication p { color: var(--crimson); font-weight: 700; font-size: 14px; }
+    .composition p {
+      color: var(--slate-500); font-size: 13px; font-style: italic;
+      background: rgba(248,250,252,.7); border: 1px solid var(--slate-100); border-radius: 16px; padding: 16px;
+    }
+    .dosage { background: var(--slate-50); border: 1px solid var(--slate-100); border-radius: 22px; padding: 24px; }
+    .dosage p { color: var(--slate-600); font-size: 13px; font-weight: 700; }
+    .btn-modal-cta {
+      margin-top: auto; width: 100%; background: var(--crimson); color: #fff; border-radius: 18px;
+      padding: 20px; font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase;
+      box-shadow: 0 14px 30px rgba(190,18,60,.2); transition: background .2s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-modal-cta:hover { background: var(--crimson-dark); }
+
+    /* Enquiry form */
+    .enquiry { padding: 56px; max-width: 760px; margin: 0 auto; width: 100%; }
+    .enquiry h3 { font-size: 30px; font-weight: 900; color: var(--navy); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 8px; }
+    .enquiry .for {
+      font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--slate-400); margin-bottom: 36px;
+    }
+    .enquiry .for b { color: var(--crimson); }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .f-field label {
+      display: block; font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--slate-400); margin-bottom: 8px;
+    }
+    .f-field input, .f-field select, .f-field textarea {
+      width: 100%; background: var(--slate-50); border: 1px solid transparent; border-radius: 16px;
+      padding: 16px 20px; font-size: 14px; outline: none; transition: box-shadow .2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); color: #0f172a;
+    }
+    .f-field input:focus, .f-field select:focus, .f-field textarea:focus { box-shadow: 0 0 0 2px var(--crimson); }
+    .f-field textarea { resize: vertical; }
+    .f-field.full { grid-column: 1 / -1; }
+    .form-note { display: none; margin-top: 18px; text-align: center; font-size: 13px; font-weight: 700; color: #15803d; }
+    .form-note.show { display: block; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .btn-quote { display: none; }
+      .about .grid { grid-template-columns: 1fr; gap: 56px; }
+      .badge-quote { left: 12px; bottom: -20px; font-size: 16px; padding: 18px 26px; }
+      .detail { grid-template-columns: 1fr; }
+      .detail .info { padding: 36px 28px; }
+      .enquiry { padding: 36px 24px; }
+      .f-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero { min-height: 480px; }
+      .rail { grid-auto-columns: 82%; }
+      .modal { border-radius: 24px; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Lead Form</h1>
-    <form id="leadForm">
-        <div class="form-group">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
+<div class="topbar"></div>
+<header class="site">
+  <nav class="nav" aria-label="Main navigation">
+    <button class="brand" data-nav="home" aria-label="Truzentia Pharmaceutical — home">
+      <img src="assets/img/truzentia-logo.webp" alt="Truzentia Pharmaceutical logo">
+      <span>
+        <span class="name">Truzentia</span>
+        <span class="sub" style="display:block">Pharmaceutical</span>
+      </span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="about">About Us</button>
+      <button data-nav="products">Products</button>
+      <button data-nav="contact">Inquiry</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="btn-quote" id="getQuote">Get Quote</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="close" id="mobileClose" aria-label="Close menu">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+  </button>
+  <button class="link" data-nav="home">Home</button>
+  <button class="link" data-nav="about">About Us</button>
+  <button class="link" data-nav="products">Products</button>
+  <button class="link" data-nav="contact">Inquiry</button>
+</div>
+
+<section class="hero" id="home">
+  <img class="bg" src="assets/img/hero.webp" alt="Dairy cattle grazing on a farm at sunset">
+  <div class="overlay"></div>
+  <div class="content wrap">
+    <span class="eyebrow">Innovation in Animal Health</span>
+    <h1>Health Without <span class="accent">Borders.</span></h1>
+    <button class="btn-primary" data-nav="products">View Portfolio
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Our Story</span>
+      <h2>Passion for Innovation,<br>Dedicated to Health.</h2>
+      <p class="lead">Truzentia Pharmaceutical Pvt. Ltd. stands at the forefront of veterinary medicine. We believe that healthy animals lead to better productivity and a thriving ecosystem.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <h4>Quality Standards</h4>
+          <p>Rigorous testing for 100% clinical efficacy in every batch.</p>
         </div>
-        <div class="form-group">
-            <label for="city">City:</label>
-            <input type="text" id="city" name="city" required>
+        <div class="pillar">
+          <h4>Global Vision</h4>
+          <p>Providing "Health Without Borders" through advanced logistics.</p>
         </div>
-        <div class="form-group">
-            <input type="submit" value="Submit">
-        </div>
-    </form>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="assets/img/about-us.webp" alt="Healthy cattle grazing in a green pasture">
+      <div class="badge-quote">"Trust in Every Dose"</div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow" style="color:#fff">Our Formulations</span>
+        <h2>Product Catalog</h2>
+        <p class="sub">Our portfolio of clinically proven products for elite farm health and production.</p>
+      </div>
+      <div class="tools">
+        <input class="search" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+        <button class="arrow" id="railPrev" aria-label="Scroll products left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="arrow" id="railNext" aria-label="Scroll products right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <span class="logo-box"><img src="assets/img/truzentia-logo.webp" alt="Truzentia Pharmaceutical logo"></span>
+        <span>
+          <span class="name" style="display:block">Truzentia</span>
+          <span class="sub">Pharmaceutical</span>
+        </span>
+      </div>
+      <p class="tagline">Trusted veterinary solutions for healthier livestock, stronger farms, and sustainable growth.</p>
+      <p class="motto">Healthy Cattle, Happy Us.</p>
+    </div>
+    <div>
+      <h5>Quick Contact</h5>
+      <div class="contact-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a href="mailto:info@truzentia.com">info@truzentia.com</a>
+      </div>
+      <div class="contact-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+      </div>
+    </div>
+    <div>
+      <h5>Commitment</h5>
+      <p class="quote">"To the doctors and veterinarians on the field, we thank you for your trust and partnership."</p>
+    </div>
+  </div>
+  <div class="foot-bottom">© <span id="year"></span> Truzentia Pharmaceutical Private Limited</div>
+</footer>
+
+<!-- Product / Enquiry modal -->
+<div class="modal-root" id="modalRoot" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal">
+    <button class="close-x" id="modalClose" aria-label="Close dialog">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="scroll" id="modalBody"></div>
+  </div>
 </div>
 
 <script>
-    document.getElementById('leadForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const name = document.getElementById('name').value;
-        const city = document.getElementById('city').value;
-        
-        alert(`Lead submitted! Name: ${name}, City: ${city}`);
-    });
+const PRODUCTS = [
+  { id: 1, name: "ZENPROLAPES", category: "Reproductive", headline: "Advanced Reproductive Care",
+    benefit: "Comprehensive solution for the management and prevention of uterine prolapse.",
+    composition: "Proprietary herbal blend for uterine health and tissue strengthening.",
+    dosage: "As directed by Veterinary professional.",
+    species: ["Cow", "Buffalo", "Goat", "Sheep"], slug: "zenprolapes" },
+  { id: 2, name: "ZENFLUKE-IV", category: "Anthelmintics", headline: "Broad-Spectrum Endoparasiticide",
+    benefit: "Powerful control against mixed parasitic infestations and endoparasites.",
+    composition: "Albendazole & Ivermectin Suspension (Vet)",
+    dosage: "100ml / 30ml variations available.",
+    species: ["Cattle", "Sheep"], slug: "zenfluke-iv" },
+  { id: 3, name: "ZENFLUKE-DS", category: "Anthelmintics", headline: "Double-Strength Flukicide",
+    benefit: "Enhanced potency formulation for heavy fluke burdens and mixed parasitic loads.",
+    composition: "Albendazole Double Strength Suspension (Vet)",
+    dosage: "As directed by Veterinary professional.",
+    species: ["Cattle", "Sheep", "Goat"], slug: "zenfluke-ds" },
+  { id: 4, name: "ZENTIA CAL STRONG", category: "Calcium", headline: "High-Potency Bio-Calcium",
+    benefit: "Maximizes milk yield and restores calcium levels during peak lactation.",
+    composition: "Calcium, Phosphorus, Vitamins & Minerals with Herbs",
+    dosage: "Cow & Buffalo: 100ml daily",
+    species: ["Cow", "Buffalo"], slug: "zentia-cal-strong" },
+  { id: 5, name: "ZENTIA CAL GOLD", category: "Calcium", headline: "Premium Gold-Standard Calcium",
+    benefit: "Superior bioavailability calcium formula for high-yielding dairy animals.",
+    composition: "Chelated Calcium, Phosphorus, Vitamin D3 & Trace Minerals",
+    dosage: "Cow & Buffalo: 100ml daily",
+    species: ["Cow", "Buffalo"], slug: "zentia-cal-gold" },
+  { id: 6, name: "ZENTIA-LIV", category: "Liver Tonics", headline: "Advanced Hepatic Supporter",
+    benefit: "Optimizes liver function, health, feed conversion, and immunity in ruminants.",
+    composition: "Therapeutic blend of amino acids, herbal extracts, and key vitamins.",
+    dosage: "Large animals: 40-50 ml daily; Small animals: 15-20 ml daily.",
+    species: ["Cattle", "Buffalo", "Goat", "Sheep"], slug: "zentia-liv" },
+  { id: 7, name: "ZENTIA COOL", category: "Supplements", headline: "Heat Stress Management",
+    benefit: "Reduces the impact of heat stress on productivity and reproductive performance.",
+    composition: "Electrolytes, B-complex vitamins, herbal cooling agents & antioxidants",
+    dosage: "Large animals: 50ml daily; Small animals: 20ml daily.",
+    species: ["Cow", "Buffalo", "Goat", "Sheep"], slug: "zentia-cool" },
+  { id: 8, name: "ZENTIA TONE", category: "Supplements", headline: "Body Condition & Tonic",
+    benefit: "Improves body condition score, coat quality, and overall vitality in livestock.",
+    composition: "Iron, B12, Folic acid, amino acids & herbal tonics",
+    dosage: "Large animals: 30-50ml daily; Small animals: 10-15ml daily.",
+    species: ["Cattle", "Buffalo", "Goat", "Sheep"], slug: "zentia-tone" },
+  { id: 9, name: "ZENBOOST-H", category: "Supplements", headline: "Premium Gut Optimizer",
+    benefit: "Restores normal gastrointestinal flora and speeds up digestive recovery.",
+    composition: "Live yeast culture, digestive enzymes, vitamins, and bio-minerals.",
+    dosage: "Large animals: 20-30 g daily; Small animals: 10 g daily.",
+    species: ["Cow", "Buffalo", "Sheep", "Goat"], slug: "zenboost-h" },
+];
+PRODUCTS.forEach(p => {
+  p.images = ["white", "farm", "informatics"].map(v => `assets/img/products/${p.slug}-${v}.webp`);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ----- Navigation ----- */
+const sections = ["home", "about", "products", "contact"];
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+  closeMobile();
+}
+document.querySelectorAll("[data-nav]").forEach(b =>
+  b.addEventListener("click", () => goTo(b.dataset.nav)));
+
+const navButtons = [...document.querySelectorAll("#navLinks button, .mobile-menu button.link")];
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navButtons.forEach(b => b.classList.toggle("active", b.dataset.nav === e.target.id));
+    }
+  });
+}, { rootMargin: "-15% 0px -70% 0px" });
+sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+const mobileMenu = document.getElementById("mobileMenu");
+const hamburger = document.getElementById("hamburger");
+function closeMobile() {
+  mobileMenu.classList.remove("open");
+  mobileMenu.setAttribute("aria-hidden", "true");
+  hamburger.setAttribute("aria-expanded", "false");
+}
+hamburger.addEventListener("click", () => {
+  mobileMenu.classList.add("open");
+  mobileMenu.setAttribute("aria-hidden", "false");
+  hamburger.setAttribute("aria-expanded", "true");
+});
+document.getElementById("mobileClose").addEventListener("click", closeMobile);
+
+/* ----- Product rail ----- */
+const rail = document.getElementById("rail");
+function renderRail(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const list = PRODUCTS.filter(p =>
+    !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.headline.toLowerCase().includes(q));
+  rail.innerHTML = "";
+  if (!list.length) {
+    rail.innerHTML = `<p class="no-results">No products match "${filter.replace(/[<>&]/g, "")}".</p>`;
+    return;
+  }
+  list.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="media">
+        <span class="chip">${p.category}</span>
+        <img src="${p.images[0]}" alt="${p.name} product packaging" loading="lazy">
+        <div class="dots" role="tablist" aria-label="${p.name} images">
+          ${p.images.map((_, i) => `<button class="${i === 0 ? "on" : ""}" data-i="${i}" aria-label="Image ${i + 1}"></button>`).join("")}
+        </div>
+      </div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <p class="headline">${p.headline}</p>
+        <button class="btn-enquiry">Send Enquiry</button>
+      </div>`;
+    const img = card.querySelector("img");
+    card.querySelectorAll(".dots button").forEach(d =>
+      d.addEventListener("click", e => {
+        e.stopPropagation();
+        img.src = p.images[+d.dataset.i];
+        card.querySelectorAll(".dots button").forEach(x => x.classList.toggle("on", x === d));
+      }));
+    card.querySelector(".btn-enquiry").addEventListener("click", e => { e.stopPropagation(); openModal(p, true); });
+    card.querySelector(".media").addEventListener("click", () => openModal(p, false));
+    card.querySelector("h3").addEventListener("click", () => openModal(p, false));
+    rail.appendChild(card);
+  });
+}
+renderRail();
+document.getElementById("search").addEventListener("input", e => renderRail(e.target.value));
+document.getElementById("railPrev").addEventListener("click", () => rail.scrollBy({ left: -652, behavior: "smooth" }));
+document.getElementById("railNext").addEventListener("click", () => rail.scrollBy({ left: 652, behavior: "smooth" }));
+
+/* ----- Modal ----- */
+const modalRoot = document.getElementById("modalRoot");
+const modalBody = document.getElementById("modalBody");
+let activeProduct = null;
+
+function openModal(product, enquiry) {
+  activeProduct = product;
+  modalRoot.classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (enquiry) renderEnquiry(); else renderDetail();
+}
+function closeModal() {
+  modalRoot.classList.remove("open");
+  document.body.style.overflow = "";
+  modalBody.innerHTML = "";
+  activeProduct = null;
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalBackdrop").addEventListener("click", closeModal);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modalRoot.classList.contains("open")) closeModal(); });
+
+function renderDetail() {
+  const p = activeProduct;
+  let idx = 0;
+  modalBody.innerHTML = `
+    <div class="detail">
+      <div class="visual">
+        <div class="stage">
+          <button class="nav-btn prev" aria-label="Previous image">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <img src="${p.images[0]}" alt="${p.name} product image">
+          <button class="nav-btn next" aria-label="Next image">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="stage-dots">
+          ${p.images.map((_, i) => `<button class="${i === 0 ? "on" : ""}" data-i="${i}" aria-label="Image ${i + 1}"></button>`).join("")}
+        </div>
+        <div class="species">${p.species.map(s => `<span>${s}</span>`).join("")}</div>
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <span class="cat-pill">${p.category}</span>
+        <div class="block indication">
+          <h6>Indication</h6><p>${p.headline}</p>
+        </div>
+        <div class="block">
+          <h6>Benefit</h6>
+          <p style="color:var(--slate-500);font-size:14px;line-height:1.6">${p.benefit}</p>
+        </div>
+        <div class="block composition">
+          <h6>Composition</h6><p>${p.composition}</p>
+        </div>
+        <div class="block dosage">
+          <h6>Field Dosage</h6><p>${p.dosage}</p>
+        </div>
+        <button class="btn-modal-cta" id="toEnquiry">Send Enquiry
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>`;
+  const img = modalBody.querySelector(".stage img");
+  const dots = [...modalBody.querySelectorAll(".stage-dots button")];
+  const setIdx = i => {
+    idx = (i + p.images.length) % p.images.length;
+    img.src = p.images[idx];
+    dots.forEach((d, j) => d.classList.toggle("on", j === idx));
+  };
+  modalBody.querySelector(".prev").addEventListener("click", () => setIdx(idx - 1));
+  modalBody.querySelector(".next").addEventListener("click", () => setIdx(idx + 1));
+  dots.forEach(d => d.addEventListener("click", () => setIdx(+d.dataset.i)));
+  modalBody.querySelector("#toEnquiry").addEventListener("click", renderEnquiry);
+}
+
+function renderEnquiry() {
+  const p = activeProduct;
+  const general = !p || p.general;
+  const productName = general ? "General Enquiry" : p.name;
+  modalBody.innerHTML = `
+    <div class="enquiry">
+      <h3>Submit Your Enquiry</h3>
+      <p class="for">${general ? "Bulk supply, distribution &amp; pricing" : `Requesting information for <b>${productName}</b>`}</p>
+      <form id="enquiryForm">
+        <div class="f-grid">
+          <div class="f-field">
+            <label for="fName">Your Full Name *</label>
+            <input id="fName" required type="text" placeholder="Dr. John Doe">
+          </div>
+          <div class="f-field">
+            <label for="fProf">Profession</label>
+            <select id="fProf">
+              <option>Veterinarian</option>
+              <option>Distributor / Wholesaler</option>
+              <option>Farm Owner</option>
+              <option>Other Professional</option>
+            </select>
+          </div>
+          <div class="f-field">
+            <label for="fEmail">Email Address *</label>
+            <input id="fEmail" required type="email" placeholder="example@clinic.com">
+          </div>
+          <div class="f-field">
+            <label for="fPhone">Mobile Number</label>
+            <input id="fPhone" type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="f-field full">
+            <label for="fMsg">Message / Bulk Requirement</label>
+            <textarea id="fMsg" rows="5" placeholder="${general
+              ? "I would like to inquire about bulk supply, distribution opportunities, and pricing…"
+              : `I would like to inquire about pricing and availability for ${productName}…`}"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-modal-cta">Send Enquiry
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+        <p class="form-note" id="formNote">Opening your email app — your enquiry is pre-filled and ready to send.</p>
+      </form>
+    </div>`;
+  modalBody.querySelector("#enquiryForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => modalBody.querySelector(id).value;
+    const subject = encodeURIComponent(`Enquiry: ${productName}`);
+    const body = encodeURIComponent(
+      `Name: ${v("#fName")}\nProfession: ${v("#fProf")}\nEmail: ${v("#fEmail")}\nMobile: ${v("#fPhone") || "-"}\n\n` +
+      (v("#fMsg") || `I would like to inquire about ${productName}.`));
+    window.location.href = `mailto:info@truzentia.com?subject=${subject}&body=${body}`;
+    modalBody.querySelector("#formNote").classList.add("show");
+  });
+}
+
+document.getElementById("getQuote").addEventListener("click", () => {
+  activeProduct = { name: "General Enquiry", general: true };
+  modalRoot.classList.add("open");
+  document.body.style.overflow = "hidden";
+  renderEnquiry();
+});
 </script>
 
 </body>
